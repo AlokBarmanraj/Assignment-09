@@ -3,13 +3,14 @@ import { useState } from "react";
 import { Link, Button } from "@heroui/react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
+import { ThemeSwitch } from "./ThemeSwitch";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathName = usePathname();
   return (
     <div className="relative">
-      <nav className=" sticky top-0 z-40 w-full">
+      <nav className="top-0 z-40 w-full absolute">
         <header className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
           <div className="flex items-center gap-4">
             <button
@@ -64,6 +65,9 @@ const Navbar = () => {
           <div className="hidden items-center gap-4 md:flex">
             <Link href="#">Login</Link>
             <Button>Sign Up</Button>
+            <div>
+              <ThemeSwitch></ThemeSwitch>
+            </div>
           </div>
         </header>
         {isMenuOpen && (
